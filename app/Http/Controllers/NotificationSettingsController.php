@@ -47,7 +47,7 @@ class NotificationSettingsController extends Controller
                 'mail_encryption'   => $request->input('mail_encryption', ''),
                 'mail_username'     => $request->input('mail_username', ''),
                 'mail_from_address' => $request->input('mail_from_address'),
-                'mail_from_name'    => $request->input('mail_from_name', config('app.name', 'CheckTime')),
+                'mail_from_name'    => $request->input('mail_from_name', config('app.name', 'Presencia')),
             ];
 
             // Le mot de passe n'est mis à jour que s'il est fourni.
@@ -89,7 +89,7 @@ class NotificationSettingsController extends Controller
 
         try {
             $fromAddress = $request->input('mail_from_address');
-            $fromName    = $request->input('mail_from_name', config('app.name', 'CheckTime'));
+            $fromName    = $request->input('mail_from_name', config('app.name', 'Presencia'));
             $testEmail   = $request->input('test_email');
 
             // Si le mot de passe n'est pas fourni, réutiliser celui enregistré.
@@ -113,10 +113,10 @@ class NotificationSettingsController extends Controller
             Mail::purge('smtp');
 
             Mail::raw(
-                "Ceci est un email de test envoyé depuis les paramètres de notification de CheckTime.\n"
+                "Ceci est un email de test envoyé depuis les paramètres de notification de Presencia.\n"
                 . "Si vous recevez ce message, votre configuration SMTP est correcte.",
                 function ($message) use ($testEmail, $fromAddress, $fromName) {
-                    $message->from($fromAddress, $fromName)->to($testEmail)->subject('Test SMTP - CheckTime');
+                    $message->from($fromAddress, $fromName)->to($testEmail)->subject('Test SMTP - Presencia');
                 }
             );
 
@@ -197,7 +197,7 @@ class NotificationSettingsController extends Controller
             'mail.mailers.smtp.password'   => $mail['mail_password'] ?: null,
             'mail.mailers.smtp.encryption' => $this->resolveEncryption($mail['mail_encryption']),
             'mail.from.address'            => $mail['mail_from_address'] ?: null,
-            'mail.from.name'               => $mail['mail_from_name'] ?: config('app.name', 'CheckTime'),
+            'mail.from.name'               => $mail['mail_from_name'] ?: config('app.name', 'Presencia'),
         ]);
 
         Mail::purge('smtp');

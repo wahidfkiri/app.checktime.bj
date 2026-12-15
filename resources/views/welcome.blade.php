@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CheckTime - Application de Gestion de Pointage</title>
+    <title>Presencia - Application de Gestion de Pointage</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -517,7 +517,7 @@
             <div class="header-content">
                 <a href="#" class="logo">
                     <i class="far fa-clock"></i>
-                    <span>CheckTime</span>
+                    <span>Presencia</span>
                 </a>
                 
                 <button class="mobile-menu-btn" id="mobileMenuBtn">
@@ -542,15 +542,15 @@
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
-                    <h1>Gérez facilement vos pointages avec CheckTime</h1>
-                    <p>CheckTime révolutionne la gestion du temps de travail. Simple, intuitive et conforme à la législation française, notre application vous permet de gérer les pointages de vos équipes en toute sérénité.</p>
+                    <h1>Gérez facilement vos pointages avec Presencia</h1>
+                    <p>Presencia révolutionne la gestion du temps de travail. Simple, intuitive et conforme à la législation française, notre application vous permet de gérer les pointages de vos équipes en toute sérénité.</p>
                     <div class="hero-buttons">
                         <a href="#contact" class="btn">Commencer gratuitement</a>
                         <a href="#fonctionnalites" class="btn btn-secondary">En savoir plus</a>
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Application CheckTime sur mobile et tablette">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Application Presencia sur mobile et tablette">
                 </div>
             </div>
         </div>
@@ -610,7 +610,7 @@
                         <i class="fas fa-sync"></i>
                     </div>
                     <h3>Intégrations</h3>
-                    <p>Connectez CheckTime à vos outils de paie et de gestion des ressources humaines.</p>
+                    <p>Connectez Presencia à vos outils de paie et de gestion des ressources humaines.</p>
                 </div>
             </div>
         </div>
@@ -621,7 +621,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>Comment ça marche</h2>
-                <p>Mettez en place CheckTime en seulement 3 étapes simples</p>
+                <p>Mettez en place Presencia en seulement 3 étapes simples</p>
             </div>
             
             <div class="steps">
@@ -650,7 +650,7 @@
     <section class="cta" id="tarifs">
         <div class="container">
             <h2>Prêt à simplifier votre gestion du temps ?</h2>
-            <p>Rejoignez plus de 500 entreprises qui font confiance à CheckTime pour gérer leurs pointages en toute conformité.</p>
+            <p>Rejoignez plus de 500 entreprises qui font confiance à Presencia pour gérer leurs pointages en toute conformité.</p>
             <a href="#contact" class="btn">Essayer gratuitement 30 jours</a>
         </div>
     </section>
@@ -660,7 +660,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-col">
-                    <h3>CheckTime</h3>
+                    <h3>Presencia</h3>
                     <p>L'application de gestion de pointage la plus simple et efficace pour les entreprises françaises.</p>
                     <div class="social-links">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -702,7 +702,7 @@
             </div>
             
             <div class="copyright">
-                <p>&copy; 2023 CheckTime. Tous droits réservés.</p>
+                <p>&copy; 2023 Presencia. Tous droits réservés.</p>
             </div>
         </div>
     </footer>

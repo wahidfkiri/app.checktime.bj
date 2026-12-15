@@ -132,12 +132,12 @@
         @endif
         
         <p>Cordialement,<br>
-        L'équipe de {{ $data['client_name'] ?? ($data['client']->name ?? 'CHECKTIME') }}</p>
+        L'équipe de {{ $data['client_name'] ?? ($data['client']->name ?? 'PRESENCIA') }}</p>
     </div>
     
     <div class="footer">
         <p>Ceci est un email automatique, merci de ne pas y répondre.</p>
-        <p>© {{ date('Y') }} {{ $data['client_name'] ?? ($data['client']->name ?? 'CHECKTIME') }}. Tous droits réservés.</p>
+        <p>© {{ date('Y') }} {{ $data['client_name'] ?? ($data['client']->name ?? 'PRESENCIA') }}. Tous droits réservés.</p>
     </div>
 </body>
 </html>

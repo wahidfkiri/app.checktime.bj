@@ -57,7 +57,7 @@ class AppServiceProvider extends ServiceProvider
                 if (!empty($mail['mail_from_address'])) {
                     config([
                         'mail.from.address' => $mail['mail_from_address'],
-                        'mail.from.name'    => $mail['mail_from_name'] ?: config('app.name', 'CheckTime'),
+                        'mail.from.name'    => $mail['mail_from_name'] ?: config('app.name', 'Presencia'),
                     ]);
                 }
             }
