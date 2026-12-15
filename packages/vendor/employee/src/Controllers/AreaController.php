@@ -95,7 +95,7 @@ class AreaController extends Controller
             "Content-Type" => "application/json"
         ])
         ->timeout(30)
-        ->post('http://54.37.15.111/personnel/api/areas/', $apiData);
+        ->post(rtrim(config('checktime.base_url'),'/').'/personnel/api/areas/', $apiData);
 
         // Vérifier la réponse
         if ($response->successful()) {
@@ -182,7 +182,7 @@ public function update(Request $request, $id)
             "Content-Type" => "application/json"
         ])
         ->timeout(30)
-        ->patch('http://54.37.15.111/personnel/api/areas/' . $id . '/', $apiData);
+        ->patch(rtrim(config('checktime.base_url'),'/').'/personnel/api/areas/' . $id . '/', $apiData);
 
         if ($response->successful()) {
             $responseData = $response->json();
@@ -247,7 +247,7 @@ public function destroy($id)
             "Content-Type" => "application/json"
         ])
         ->timeout(30)
-        ->delete('http://54.37.15.111/personnel/api/areas/' . $id . '/');
+        ->delete(rtrim(config('checktime.base_url'),'/').'/personnel/api/areas/' . $id . '/');
 
         if ($response->successful()) {
             // Optionnel: Supprimer aussi en local
@@ -378,7 +378,7 @@ public function destroy($id)
                     "Accept" => "application/json"
                 ])
                 ->timeout(30)
-                ->get('http://54.37.15.111/personnel/api/areas/', [
+                ->get(rtrim(config('checktime.base_url'),'/').'/personnel/api/areas/', [
                     'page' => $page,
                     'limit' => 100
                 ]);

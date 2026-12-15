@@ -273,7 +273,7 @@ class DashboardController extends Controller
                     "Accept" => "application/json"
                 ])
                 ->timeout(30)
-                ->get('http://54.37.15.111/iclock/api/terminals/', [
+                ->get(rtrim(config('checktime.base_url'),'/').'/iclock/api/terminals/', [
                     'page' => $page,
                     'limit' => 100
                 ]);

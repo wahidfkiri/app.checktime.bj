@@ -114,7 +114,7 @@ class EmployeeController extends Controller
             "Content-Type" => "application/json"
         ])
         // ->timeout(30)
-        ->post('http://54.37.15.111/personnel/api/employees/', $apiData);
+        ->post(rtrim(config('checktime.base_url'),'/').'/personnel/api/employees/', $apiData);
 
         if ($response->successful()) {
             $responseData = $response->json();
@@ -209,7 +209,7 @@ public function update(Request $request, $id)
             "Content-Type" => "application/json"
         ])
         ->timeout(30)
-        ->patch('http://54.37.15.111/personnel/api/employees/' . $id . '/', $apiData);
+        ->patch(rtrim(config('checktime.base_url'),'/').'/personnel/api/employees/' . $id . '/', $apiData);
 
         if ($response->successful()) {
             $responseData = $response->json();
@@ -273,7 +273,7 @@ public function destroy($id)
             "Accept" => "application/json",
         ])
         ->timeout(30)
-        ->delete('http://54.37.15.111/personnel/api/employees/' . $id . '/');
+        ->delete(rtrim(config('checktime.base_url'),'/').'/personnel/api/employees/' . $id . '/');
 
         if ($response->successful()) {
             $this->sync(new Request()); // Synchroniser après suppression

@@ -15,15 +15,20 @@ use Illuminate\Http\Client\RequestException;
 
 class AttendanceSyncService
 {
-    private $apiBaseUrl = 'http://54.37.15.111/iclock/api/transactions/';
-    
+    private $apiBaseUrl;
+
     // Configuration des timeouts et retry
     private $connectionTimeout = 10; // Timeout de connexion en secondes
     private $requestTimeout = 30; // Timeout total de la requête en secondes
     private $maxRetries = 3; // Nombre maximum de tentatives
     private $retryDelay = 1000; // Délai initial entre les tentatives en ms
     private $retryMultiplier = 2; // Multiplicateur pour délai exponentiel
-    
+
+    public function __construct()
+    {
+        $this->apiBaseUrl = rtrim(config('checktime.base_url'), '/') . '/iclock/api/transactions/';
+    }
+
     /**
      * Synchroniser les pointages pour tous les clients
      */

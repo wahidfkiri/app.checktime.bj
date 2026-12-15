@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 
 class CheckTimeService
 {
-    private string $baseUrl = "http://54.37.15.111";
+    private string $baseUrl;
     private ?string $generalToken = null;
 
     /**
@@ -15,6 +15,7 @@ class CheckTimeService
      */
     public function __construct()
     {
+        $this->baseUrl = rtrim(config('checktime.base_url'), '/');
         $this->loadToken();
     }
 
