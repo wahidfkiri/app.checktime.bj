@@ -323,7 +323,7 @@
         <div class="login-card">
             <div class="login-header">
                 <div class="login-logo">
-                    <img src="{{ asset('logo.png') }}" alt="Logo" height="150">
+                    <img src="{{ asset('presencia.png') }}" alt="Presencia" style="max-width: 320px; width: 100%; height: auto;">
                 </div>
                 <p class="login-subtitle">Connectez-vous à votre compte</p>
             </div>
