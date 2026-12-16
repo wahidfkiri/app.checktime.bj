@@ -112,6 +112,7 @@
                                                     data-telephone="{{ $c->telephone }}"
                                                     data-adresse="{{ $c->adresse }}"
                                                     data-ville="{{ $c->ville }}"
+                                                    data-general_token="{{ optional($c->accessConfigs->first())->general_token }}"
                                                     data-is_active="{{ $c->is_active ? 1 : 0 }}">
                                                     <i class="bi bi-pencil"></i>
                                                 </button>
@@ -196,6 +197,7 @@
                         <div class="col-md-6"><label class="form-label">Téléphone</label><input class="form-control" name="telephone" id="edit_telephone"></div>
                         <div class="col-md-6"><label class="form-label">Ville</label><input class="form-control" name="ville" id="edit_ville"></div>
                         <div class="col-12"><label class="form-label">Adresse</label><input class="form-control" name="adresse" id="edit_adresse"></div>
+                        <div class="col-12"><label class="form-label">Jeton API (general_token)</label><input class="form-control" name="general_token" id="edit_general_token" placeholder="Jeton d'accès à l'API biométrique"><small class="text-muted">Modifiez-le pour mettre à jour l'accès à l'API biométrique de ce client.</small></div>
                     </div>
                     <div class="alert alert-danger d-none mt-2" id="edit-errors"></div>
                 </div>
@@ -250,6 +252,7 @@ $(function () {
         $('#edit_telephone').val(b.data('telephone'));
         $('#edit_ville').val(b.data('ville'));
         $('#edit_adresse').val(b.data('adresse'));
+        $('#edit_general_token').val(b.data('general_token'));
         new bootstrap.Modal('#editClientModal').show();
     });
     $('#editClientForm').on('submit', function(e){

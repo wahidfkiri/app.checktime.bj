@@ -8,6 +8,7 @@ use Yajra\DataTables\Facades\DataTables;
 use App\Services\CheckTimeService;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class ClientController extends Controller
 {
@@ -217,15 +218,32 @@ class ClientController extends Controller
                 'is_active' => 'boolean'
             ]);
 
-            //  $validatedAccess = $request->validate([
-            //     'general_token' => 'required|unique:access_configs,general_token|string',
-            // ]);
-
-            // Need to test login and password with CheckTime API
-         //   $this->api->testTokenValid($validatedAccess['general_token']);
-           // $client->accessConfigs()->update($validatedAccess);
+            $validatedAccess = $request->validate([
+                'general_token' => [
+                    'nullable', 'string',
+                    Rule::unique('access_configs', 'general_token')
+                        ->ignore(optional($client->accessConfigs()->first())->id),
+                ],
+            ]);
 
             $client->update($validated);
+
+            // Jeton API : on ne le teste et on ne l'enregistre que s'il a changé.
+            if (!empty($validatedAccess['general_token'])) {
+                $token  = $validatedAccess['general_token'];
+                $config = $client->accessConfigs()->first();
+
+                if (!$config || $config->general_token !== $token) {
+                    // Valide le jeton auprès de l'API biométrique (comme à la création).
+                    $this->api->testTokenValid($token);
+
+                    if ($config) {
+                        $config->update(['general_token' => $token]);
+                    } else {
+                        $client->accessConfigs()->create(['general_token' => $token]);
+                    }
+                }
+            }
 
             return response()->json([
                 'success' => true,

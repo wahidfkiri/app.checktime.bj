@@ -32,7 +32,7 @@ class ClientAdminController extends Controller
     /** Liste des clients avec quelques indicateurs. */
     public function index()
     {
-        $clients = Client::with('user')->orderBy('id')->get()->map(function (Client $client) {
+        $clients = Client::with(['user', 'accessConfigs'])->orderBy('id')->get()->map(function (Client $client) {
             return [
                 'model' => $client,
                 'employees' => Employee::where('client_id', $client->id)->count(),
