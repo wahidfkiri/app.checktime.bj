@@ -46,4 +46,19 @@ class Setting extends Model
         // For other columns, use parent method
         return parent::decrement($column, $amount, $extra);
     }
+
+    /**
+     * Tolérance de retard (minutes) configurée via le réglage
+     * « late_tolerance_minutes ». 0 par défaut si absent.
+     */
+    public static function lateToleranceMinutes(): int
+    {
+        try {
+            $value = static::where('key', 'late_tolerance_minutes')->value('value');
+            return max(0, (int) $value);
+        } catch (\Throwable $e) {
+            return 0;
+        }
+    }
+
 }

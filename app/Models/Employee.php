@@ -109,4 +109,21 @@ public function getTodayScheduleAttribute()
     {
         return $this->hasMany(DailyAttendance::class);
     }
+
+    /**
+     * Employés inclus dans les rapports de période. Sans historique de
+     * désactivation ici, on renvoie tous les employés (le filtre emp_code est
+     * appliqué par l'appelant). Scope requis par SuiviPonctualiteReport.
+     */
+    public function scopeActiveDuring($query, $periodStart)
+    {
+        return $query;
+    }
+
+    /** Employés exploitables dans les rapports. */
+    public function scopeReportable($query)
+    {
+        return $query;
+    }
+
 }

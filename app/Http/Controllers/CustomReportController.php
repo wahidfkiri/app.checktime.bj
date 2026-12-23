@@ -12,6 +12,7 @@ use App\Models\Leave;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
+use App\Reports\SuiviPonctualiteReport;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class CustomReportController extends Controller
@@ -1044,4 +1045,151 @@ class CustomReportController extends Controller
 
         return $workingDays;
     }
+
+    /**
+     * Page « Tableau de Suivi de la Ponctualité ».
+     */
+    public function suiviPonctualite(Request $request)
+    {
+        $employees = Employee::reportable()->whereNotNull('emp_code')
+            ->where('emp_code', '!=', '')
+            ->orderBy('emp_code')
+            ->get()
+            ->map(fn ($employee) => [
+                'emp_code'  => $employee->emp_code,
+                'full_name' => trim($employee->first_name . ' ' . ($employee->last_name ?? '')),
+            ]);
+
+        // dept_name est chiffré en base : liste distincte construite côté PHP.
+        $departments = Employee::reportable()->get()
+            ->pluck('dept_name')
+            ->map(fn ($name) => trim((string) $name))
+            ->filter(fn ($name) => $name !== '')
+            ->unique()
+            ->sort()
+            ->values();
+
+        return view('reports.suivi-ponctualite.index', compact('employees', 'departments'));
+    }
+
+    /**
+     * Données du tableau (AJAX).
+     */
+    public function generateSuiviPonctualite(Request $request)
+    {
+        try {
+            $validated = $this->validateSuiviPeriode($request);
+
+            if (isset($validated['error'])) {
+                return response()->json(['error' => $validated['error']], 400);
+            }
+
+            return response()->json([
+                'success' => true,
+                'data'    => $this->buildSuiviPonctualiteData(
+                    $validated['start_date'],
+                    $validated['end_date'],
+                    $validated['emp_code'],
+                    $validated['department_ids']
+                ),
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Erreur suivi ponctualité: ' . $e->getMessage());
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Export PDF (A4 paysage), même mise en forme que le tableau à l'écran.
+     */
+    public function exportSuiviPonctualitePdf(Request $request)
+    {
+        $validated = $this->validateSuiviPeriode($request);
+
+        if (isset($validated['error'])) {
+            return redirect()->back()->with('error', $validated['error']);
+        }
+
+        $data = $this->buildSuiviPonctualiteData(
+            $validated['start_date'],
+            $validated['end_date'],
+            $validated['emp_code'],
+            $validated['department_ids']
+        );
+
+        $pdf = (new SuiviPonctualiteReport())->pdf($data);
+
+        return $pdf->download('suivi_ponctualite_' . Carbon::now()->format('Y-m-d_H-i-s') . '.pdf');
+    }
+
+    /**
+     * Export Excel (.xlsx), mêmes colonnes que le PDF, impression en paysage.
+     */
+    public function exportSuiviPonctualiteExcel(Request $request)
+    {
+        $validated = $this->validateSuiviPeriode($request);
+
+        if (isset($validated['error'])) {
+            return redirect()->back()->with('error', $validated['error']);
+        }
+
+        $report = $this->buildSuiviPonctualiteData(
+            $validated['start_date'],
+            $validated['end_date'],
+            $validated['emp_code'],
+            $validated['department_ids']
+        );
+
+        return (new SuiviPonctualiteReport())->excelDownload(
+            $report,
+            'suivi_ponctualite_' . Carbon::now()->format('Y-m-d_H-i-s') . '.xlsx'
+        );
+    }
+
+    /**
+     * Valide et normalise les filtres du suivi (période plafonnée à un mois).
+     */
+    private function validateSuiviPeriode(Request $request): array
+    {
+        $validator = \Validator::make($request->all(), [
+            'start_date' => 'required|date',
+            'end_date'   => 'required|date|after_or_equal:start_date',
+            'emp_code'   => 'nullable|string',
+            'department_ids' => 'nullable|array',
+            'department_ids.*' => 'nullable|string',
+        ]);
+
+        if ($validator->fails()) {
+            return ['error' => $validator->errors()->first()];
+        }
+
+        $startDate = $request->input('start_date');
+        $endDate   = $request->input('end_date');
+
+        $jours = Carbon::parse($startDate)->diffInDays(Carbon::parse($endDate)) + 1;
+        if ($jours > SuiviPonctualiteReport::MAX_JOURS) {
+            return ['error' => 'La période ne doit pas dépasser un mois (' . SuiviPonctualiteReport::MAX_JOURS . ' jours).'];
+        }
+
+        $departmentIds = $request->input('department_ids', ['all']);
+        if (in_array('all', (array) $departmentIds)) {
+            $departmentIds = ['all'];
+        }
+
+        return [
+            'start_date'     => $startDate,
+            'end_date'       => $endDate,
+            'emp_code'       => $request->input('emp_code', 'all'),
+            'department_ids' => $departmentIds,
+        ];
+    }
+
+    /**
+     * Grille du Tableau de Suivi de la Ponctualité (délègue à SuiviPonctualiteReport).
+     */
+    private function buildSuiviPonctualiteData($startDate, $endDate, $empCode, $departmentIds): array
+    {
+        return (new SuiviPonctualiteReport())->build($startDate, $endDate, $empCode, $departmentIds);
+    }
+
 }

@@ -257,6 +257,12 @@
                 <span>Rapport d’assiduité et de ponctualité</span>
               </a>
             </li>
+            <li class="submenu-item @if(request()->routeIs('reports.suivi-ponctualite.*')) active @endif">
+              <a href="{{ route('reports.suivi-ponctualite.index') }}">
+                <i class="bi bi-calendar-check"></i>
+                <span>Tableau de suivi de la ponctualité</span>
+              </a>
+            </li>
           </ul>
         </li>
 

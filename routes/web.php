@@ -274,6 +274,16 @@ Route::post('/rapport/presence-ponctualite/generate', [CustomReportController::c
 Route::post('/rapport/presence-ponctualite/export-pdf', [CustomReportController::class, 'exportCustomPdf'])->name('reports.custom.export.pdf');
 Route::post('/rapport/presence-ponctualite/export-dept-pdf', [CustomReportController::class, 'exportCustomPdfByDept'])->name('reports.export-department-pdf');
 
+    // Tableau de Suivi de la Ponctualité — grille employés × jours ouvrés
+    Route::prefix('rapport/suivi-ponctualite')
+        ->name('reports.suivi-ponctualite.')
+        ->group(function () {
+            Route::get('/', [CustomReportController::class, 'suiviPonctualite'])->name('index');
+            Route::get('/generate', [CustomReportController::class, 'generateSuiviPonctualite'])->name('generate');
+            Route::get('/export-pdf', [CustomReportController::class, 'exportSuiviPonctualitePdf'])->name('export.pdf');
+            Route::get('/export-excel', [CustomReportController::class, 'exportSuiviPonctualiteExcel'])->name('export.excel');
+        });
+
 
 Route::prefix('missions')->name('missions.')->group(function () {
     Route::get('/', [MissionController::class, 'index'])->name('index');

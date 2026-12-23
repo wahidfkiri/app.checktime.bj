@@ -49,4 +49,11 @@ class DailyAttendance extends Model
     {
         return $this->hasMany(AttendanceTransaction::class);
     }
+
+    /** Pointages des employés inclus dans un rapport de période. */
+    public function scopeForReportEmployees($query, $periodStart)
+    {
+        return $query;
+    }
+
 }
