@@ -2,6 +2,7 @@
 
 namespace App\Reports;
 
+use App\Models\Client;
 use App\Models\DailyAttendance;
 use App\Models\Employee;
 use App\Models\EmployeePermission;
@@ -33,6 +34,11 @@ class SuiviPonctualiteReport
     /** Période maximale couverte par le tableau. */
     public const MAX_JOURS = 31;
 
+    /** Toutes les données du rapport sont limitées à ce client (multi-tenant). */
+    public function __construct(private Client $client)
+    {
+    }
+
     /**
      * Construit la grille employés × jours ouvrés.
      *
@@ -50,7 +56,7 @@ class SuiviPonctualiteReport
         // --- Colonnes : uniquement les jours ouvrés (lundi-vendredi hors jours fériés chômés) ---
         $days = [];
         for ($d = $periodStart->copy(); $d->lte($periodEnd); $d->addDay()) {
-            if ($d->dayOfWeekIso <= 5 && !Holiday::isNonWorkingHoliday($d->format('Y-m-d'))) {
+            if ($d->dayOfWeekIso <= 5 && !Holiday::isNonWorkingHoliday($d->format('Y-m-d'), $this->client->id)) {
                 $days[] = [
                     'date'       => $d->format('Y-m-d'),
                     'day_short'  => self::JOURS_COURTS[$d->dayOfWeekIso],
@@ -60,7 +66,8 @@ class SuiviPonctualiteReport
         }
 
         // --- Employés ---
-        $employeesQuery = Employee::activeDuring($startDate)->whereNotNull('emp_code')->where('emp_code', '!=', '');
+        $employeesQuery = Employee::activeDuring($startDate)->where('client_id', $this->client->id)
+            ->whereNotNull('emp_code')->where('emp_code', '!=', '');
         if ($empCode && $empCode !== 'all') {
             $employeesQuery->where('emp_code', $empCode);
         }
@@ -70,22 +77,26 @@ class SuiviPonctualiteReport
         );
 
         // --- Sources annexes, chargées en une fois pour toute la période ---
-        $attendances = DailyAttendance::forReportEmployees($startDate)->whereBetween('attendance_date', [$startDate, $endDate])
+        $attendances = DailyAttendance::forReportEmployees($startDate)->where('client_id', $this->client->id)
+            ->whereBetween('attendance_date', [$startDate, $endDate])
             ->get()
             ->groupBy('employee_id');
 
-        $leaves = Leave::where('status', 'approved')
+        $leaves = Leave::where('client_id', $this->client->id)
+            ->where('status', 'approved')
             ->whereDate('start_date', '<=', $periodEnd)
             ->whereDate('end_date', '>=', $periodStart)
             ->get()
             ->groupBy('employee_id');
 
-        $missions = Mission::whereDate('start_date', '<=', $periodEnd)
+        $missions = Mission::where('client_id', $this->client->id)
+            ->whereDate('start_date', '<=', $periodEnd)
             ->whereDate('end_date', '>=', $periodStart)
             ->get()
             ->groupBy('employee_id');
 
-        $permissions = EmployeePermission::where('status', 'approved')
+        $permissions = EmployeePermission::where('client_id', $this->client->id)
+            ->where('status', 'approved')
             ->overlappingPeriod($startDate, $endDate)
             ->get()
             ->groupBy('employee_id');
@@ -201,6 +212,7 @@ class SuiviPonctualiteReport
     {
         $pdf = Pdf::loadView('reports.suivi-ponctualite.exports.pdf', [
             'report'           => $report,
+            'client'           => $this->client,
             'export_date'      => Carbon::now(),
             'signatairePostes' => $this->signatairePostes(),
         ]);
@@ -263,6 +275,7 @@ class SuiviPonctualiteReport
     public function signatairePostes()
     {
         return SignatairePoste::with('signataires')
+            ->where('client_id', $this->client->id)
             ->orderBy('position')
             ->orderBy('id')
             ->get();

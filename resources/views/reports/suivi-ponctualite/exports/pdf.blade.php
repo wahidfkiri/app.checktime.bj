@@ -59,14 +59,14 @@
 </head>
 <body>
     @php
-        $logoPath = \App\Models\Setting::where('key', 'app_logo')->value('value');
-        $companyName = \App\Models\Setting::where('key', 'company_name')->value('value') ?? 'Presencia';
+        $logoPath = $client->logo ? storage_path('app/public/' . $client->logo) : null;
+        $companyName = $client->raison_sociale ?: 'Presencia';
         $nbJours = count($report['days']);
     @endphp
 
     <div class="entete">
-        @if($logoPath)
-            <img src="{{ public_path($logoPath) }}" alt="{{ $companyName }}" class="logo">
+        @if($logoPath && is_file($logoPath))
+            <img src="{{ $logoPath }}" alt="{{ $companyName }}" class="logo">
         @endif
         <div class="titre">Tableau de Suivi de la Ponctualité</div>
         <div class="mois">{{ $report['month_label'] }}</div>
