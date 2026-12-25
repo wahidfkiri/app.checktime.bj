@@ -1,0 +1,49 @@
+{
+  "name": "presencia-entreprise",
+  "version": "1.0.0",
+  "description": "Presencia Entreprise Desktop App",
+  "author": "Presencia",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^41.1.0",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "bj.presencia.entreprise",
+    "productName": "Presencia Entreprise",
+    "icon": "icons/icon.ico",
+    "directories": {
+      "output": "../dist-electron"
+    },
+    "files": [
+      "main.js",
+      "error.html",
+      "icons/**"
+    ],
+    "win": {
+      "icon": "icons/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "icons/icon.ico",
+      "uninstallerIcon": "icons/icon.ico",
+      "shortcutName": "Presencia Entreprise"
+    }
+  }
+}
