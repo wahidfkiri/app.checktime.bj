@@ -2,11 +2,10 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Connexion - {{ config('app.name') }}</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -317,8 +316,10 @@
             }
         }
     </style>
+    <x-pwa-head />
 </head>
 <body>
+    <x-pwa-splash />
     <div class="login-container">
         <div class="login-card">
             <div class="login-header">
@@ -344,6 +345,8 @@
                                 name="email" 
                                 class="form-control" 
                                 placeholder="votre@email.com"
+                                autocomplete="username"
+                                inputmode="email"
                                 required
                             >
                         </div>
@@ -360,9 +363,10 @@
                                 name="password" 
                                 class="form-control" 
                                 placeholder="Votre mot de passe"
+                                autocomplete="current-password"
                                 required
                             >
-                            <button type="button" class="toggle-password" id="togglePassword">
+                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Afficher ou masquer le mot de passe">
                                 <i class="fas fa-eye"></i>
                             </button>
                         </div>

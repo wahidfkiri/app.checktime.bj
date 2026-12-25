@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#001b48">
+<title>Pas de connexion – Presencia</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px 24px;text-align:center;color:#fff;background:linear-gradient(180deg,#093a80,#001b48);font:16px/1.5 system-ui,Roboto,sans-serif}
+img{width:84px;height:84px;border-radius:20px;margin-bottom:10px}
+h1{font-size:1.4rem}
+p{max-width:320px;color:#c9d6ea}
+button{margin-top:14px;min-height:48px;padding:0 28px;border:0;border-radius:14px;background:#2f8f00;color:#fff;font:600 1rem system-ui,Roboto,sans-serif}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<img src="/pwa/icons/icon-192.png" alt="">
+<h1>Pas de connexion Internet</h1>
+<p>Vérifiez votre Wi-Fi ou vos données mobiles. La page se rechargera dès le retour du réseau.</p>
+<button type="button" onclick="location.reload()">Réessayer</button>
+<script>addEventListener('online', function () { location.reload(); });</script>
+</body>
+</html>

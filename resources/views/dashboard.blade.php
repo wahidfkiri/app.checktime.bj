@@ -34,7 +34,7 @@
 
             <!-- Statistiques Principales - Ligne 1 -->
             <section class="section">
-                <div class="row">
+                <div class="row stat-grid">
                     <!-- Employés Totaux -->
                     <div class="col-lg-3 col-md-6">
                         <div class="card">
@@ -127,7 +127,7 @@
 
             <!-- Statistiques Générales - Ligne 2 (3 nouvelles cards) -->
             <section class="section mt-3">
-                <div class="row">
+                <div class="row stat-grid">
                     <!-- Départements -->
                     <div class="col-lg-4 col-md-6">
                         <div class="card">
@@ -272,7 +272,7 @@
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive">
-                                    <table class="table table-hover">
+                                    <table class="table table-hover m-preview">
                                         <thead>
                                             <tr>
                                                 <th>Employé</th>
@@ -341,7 +341,7 @@
                             </div>
                             <div class="card-body">
                                 <div class="table-responsive">
-                                    <table class="table table-hover">
+                                    <table class="table table-hover m-preview">
                                         <thead>
                                             <tr>
                                                 <th>Code</th>

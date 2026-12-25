@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "bj.presencia.entreprise",
+      "sha256_cert_fingerprints": [
+        "B5:79:E0:FE:4B:A2:55:DD:5C:D5:E2:EC:36:06:E9:B8:3D:D0:FD:4A:80:58:76:B1:2C:9E:FE:A3:DA:D7:1A:31"
+      ]
+    }
+  }
+]

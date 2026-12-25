@@ -4,6 +4,10 @@
               <a href="#" class="burger-btn d-block">
                 <i class="bi bi-justify fs-3"></i>
               </a>
+              <a href="{{ route('dashboard') }}" class="app-bar-title">
+                <img src="{{ asset('pwa/icons/icon-192.png') }}" alt="" width="30" height="30">
+                <span>Presencia</span>
+              </a>
 
               <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>

@@ -1,0 +1,9 @@
+/* Couleurs de l'app Presencia Entreprise (voir pwa.css). */
+:root {
+    --app-brand: #0a3a80;
+    --app-brand-dark: #001b48;
+    --app-brand-hover: #0d4699;
+}
+html[data-bs-theme="dark"] {
+    --app-accent: #8fb6f5;
+}
